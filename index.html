@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MrCaller — Realistic Fake Call &amp; WhatsApp Call App for Android</title>
+  <meta name="description" content="Schedule realistic fake incoming Phone, WhatsApp, and iPhone calls on Android. Works even when your screen is off. Custom DP, ringtone, fake voice audio, and auto-number.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <img src="favicon.svg" alt="MrCaller icon" width="32" height="32">
+        <span>MrCaller</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://drive.google.com/uc?id=1TBctbp5WLFNxYxxiEr2BX40Z5JLvJ5M8" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer">Download APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="meta-pill">Android 7.0+ &middot; 100% Offline &middot; Free APK</div>
+          <h1>A believable incoming call, right when you need one.</h1>
+          <p class="hero-lead">
+            Set a caller name, photo, and number—or let MrCaller pick one automatically. Trigger a Phone, WhatsApp, or iPhone-style call immediately, in a few seconds, or at an exact scheduled time. Even if your screen is locked and off.
+          </p>
+          <div class="hero-actions">
+            <a href="https://drive.google.com/uc?id=1TBctbp5WLFNxYxxiEr2BX40Z5JLvJ5M8" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download APK (v1.0)
+            </a>
+            <a href="#install" class="btn btn-ghost btn-lg">How to install</a>
+          </div>
+          <p class="hero-footnote">No account, no ads, no internet permission required.</p>
+        </div>
+
+        <!-- Interactive Phone Preview -->
+        <div class="hero-demo">
+          <div class="demo-switcher" role="tablist" aria-label="Call UI style">
+            <button type="button" class="mode-tab active" data-mode="phone" role="tab" aria-selected="true">Phone Call</button>
+            <button type="button" class="mode-tab" data-mode="whatsapp" role="tab" aria-selected="false">WhatsApp</button>
+            <button type="button" class="mode-tab" data-mode="iphone" role="tab" aria-selected="false">iPhone</button>
+          </div>
+
+          <div class="phone-frame" id="phoneFrame" data-mode="phone">
+            <div class="phone-notch" aria-hidden="true"></div>
+
+            <!-- WhatsApp Encryption Header -->
+            <div class="wa-encrypted" id="waEncrypted">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+              <span>End-to-end encrypted</span>
+            </div>
+
+            <div class="call-screen-body">
+              <div class="call-status" id="demoCallStatus">Incoming call&hellip;</div>
+              <div class="caller-avatar pulsing" id="demoAvatar">
+                <span>A</span>
+              </div>
+              <div class="caller-name" id="demoCallerName">Alex </div>
+              <div class="caller-number" id="demoCallerNumber">+94 00 000 0000</div>
+            </div>
+
+            <!-- Ringing Buttons -->
+            <div class="call-actions" id="demoRingingActions">
+              <div class="action-col">
+                <button type="button" class="call-btn decline" id="demoDecline" aria-label="Decline demo call">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
+                  </svg>
+                </button>
+                <span>Decline</span>
+              </div>
+              <div class="action-col">
+                <button type="button" class="call-btn answer" id="demoAnswer" aria-label="Answer demo call">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                  </svg>
+                </button>
+                <span id="demoAnswerLabel">Answer</span>
+              </div>
+            </div>
+
+            <!-- In-Call Controls (shown when Answer is clicked in demo) -->
+            <div class="in-call-actions hidden" id="demoInCallActions">
+              <div class="in-call-row">
+                <div class="mini-btn" title="Mute">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+                </div>
+                <div class="mini-btn" title="Keypad">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM6 1c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12-8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                </div>
+                <div class="mini-btn" title="Speaker">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                </div>
+                <button type="button" class="call-btn decline mini-end" id="demoEndCall" aria-label="End demo call">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">Interactive preview &mdash; tap Answer or switch modes above</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Cases Strip -->
+    <section class="use-cases">
+      <div class="container">
+        <div class="section-head">
+          <h2>Made for everyday moments</h2>
+          <p>Simple, fast, and convincing enough that nobody looks twice.</p>
+        </div>
+        <div class="cases-grid">
+          <article class="case-card">
+            <h3>Exit long conversations</h3>
+            <p>Trigger a 10-second or 30-second timer in your pocket and step away politely when a chat runs too long.</p>
+          </article>
+          <article class="case-card">
+            <h3>Safety on late walks</h3>
+            <p>Schedule a call or WhatsApp ring in advance so it looks like someone is checking in on your way home.</p>
+          </article>
+          <article class="case-card">
+            <h3>Realistic pranks</h3>
+            <p>Pick any photo from your gallery, use presets like Boss or Police, and even play a voice clip when answered.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything packed into one lightweight app</h2>
+          <p>Designed to behave like a real call from the lock screen to the earpiece.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div>
+              <h3>Rings even with the screen off</h3>
+              <p>Uses Android's exact alarm clock and full-screen call alerts to wake the display and ring over the lock screen.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <h3>Phone, WhatsApp &amp; iPhone modes</h3>
+              <p>Switch between a standard Android call, a WhatsApp voice call screen, or an iPhone-style incoming screen.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Quick timers &amp; custom schedule</h3>
+              <p>Ring Now, in 5s, 10s, 30s, 1m, or pick any future date and time—persisted safely even across reboots.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <h3>Custom DP, presets &amp; auto-number</h3>
+              <p>Pick any photo from your gallery, tap 1-click presets, or leave the number blank to auto-generate a realistic one.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </div>
+            <div>
+              <h3>Custom ringtone &amp; fake voice audio</h3>
+              <p>Use your own ringtone, toggle vibration or camera flash blink, and optionally play a voice clip through the earpiece when answered.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3>Ear proximity sensor &amp; 100% private</h3>
+              <p>The screen turns off when held to your ear just like a real call. Everything stays on your device—zero tracking or cloud uploads.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Guide -->
+    <section class="install" id="install">
+      <div class="container">
+        <div class="install-box">
+          <div class="install-header">
+            <h2>Ready in under a minute</h2>
+            <p>Install the APK directly on any Android 7.0+ phone.</p>
+          </div>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Download the APK</strong>
+                <p>Tap the download button to get <code>MrCaller.apk</code> from Google Drive.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Allow unknown apps</strong>
+                <p>Open the downloaded file and enable <em>"Allow from this source"</em> when Android prompts you.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Enable screen-off permissions</strong>
+                <p>On first launch, tap <strong>Enable Permissions</strong> at the top so calls can wake your lock screen.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="install-cta">
+            <a href="https://drive.google.com/uc?id=1AM1XLo4GbsQ37XYtgK1H417U7ulRR5i1" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Download MrCaller APK</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Will it still ring if my phone screen is turned off?</summary>
+            <p>Yes. MrCaller uses Android's high-priority alarm clock scheduling and full-screen call alerts to wake the screen and ring even when locked. Just make sure to grant the Notification and Full-Screen Intent permissions shown inside the app. (Note: if the phone is completely powered off/shut down, no Android app can run.)</p>
+          </details>
+          <details>
+            <summary>What happens if I don't type a phone number?</summary>
+            <p>MrCaller automatically selects a realistic random mobile number for you, or you can tap the <strong>Auto</strong> button to preview one before starting the call.</p>
+          </details>
+          <details>
+            <summary>Does MrCaller need mobile data or Wi-Fi?</summary>
+            <p>No. Everything—your caller photo, ringtone, voice clip, and call timer—runs 100% locally on your phone with zero internet connection.</p>
+          </details>
+          <details>
+            <summary>Can I hear a voice when I answer the fake call?</summary>
+            <p>Yes. Under <strong>Call Options</strong>, pick any audio clip for <strong>Fake Voice on Answer</strong>. When you answer, it plays through your earpiece (or speaker if you tap Speaker).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="favicon.svg" alt="" width="22" height="22">
+        <span>MrCaller</span>
+      </div>
+      <p class="footer-note">Built for Android. 100% offline &amp; ad-free.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
